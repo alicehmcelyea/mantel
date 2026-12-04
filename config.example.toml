@@ -1,0 +1,24 @@
+# Mantel settings for one family's archive.
+# Copy this file to config.toml and edit the paths.
+# config.toml is ignored by Git, so your paths and secrets stay on this machine.
+
+# Where the original photos and videos are (an osxphotos export, or any folder).
+# Mantel only reads from here; it never changes or moves your originals.
+#   Mac test example: "~/HobbsTest"
+#   Raspberry Pi:     "/mnt/archive/originals"
+originals_dir = "~/HobbsTest"
+
+# Where Mantel keeps its database and generated thumbnails.
+#   Mac test example: "~/MantelData"
+#   Raspberry Pi:     "/mnt/archive/app"
+data_dir = "~/MantelData"
+
+# A long random string used to protect sign-in sessions.
+# Make one with:  python3 -c "import secrets; print(secrets.token_hex(32))"
+secret_key = "change-me"
+
+[family]
+name = "The Hobbs Family Archive"   # shown at the top of the app
+label = "Hobbs"                     # shown under the home-screen icon (12 characters or fewer)
+monogram = "H"                      # 1 or 2 letters
+accent = "#8A4B2F"                  # icon background and accent color
