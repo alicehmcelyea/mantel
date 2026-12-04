@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block heading %}
+<h1>Library</h1>
+<p class="muted">{{ total }} photos and videos · newest first</p>
+{% endblock %}
+{% block content %}
+{% if total == 0 %}
+<p class="empty">Nothing here yet. Run <code>flask --app mantel import</code> to bring in your photos.</p>
+{% endif %}
+{% for key, items in months %}
+<section class="month">
+  <h2>{{ key | month_label }}</h2>
+  <div class="grid">
+    {% for m in items %}
+    <a href="{{ url_for('main.photo', media_id=m.id) }}" class="tile">
+      <img src="{{ url_for('main.derived', media_id=m.id, size='thumb') }}" alt="" loading="lazy">
+      {% if m.kind == 'video' %}<span class="badge" aria-label="Video">▶</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% if pages > 1 %}
+<nav class="pager" aria-label="Pages">
+  {% if page > 1 %}<a href="?page={{ page - 1 }}">Newer</a>{% endif %}
+  <span class="muted">Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a href="?page={{ page + 1 }}">Older</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
